@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeTyper - Practice Typing Real Code</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app" role="application" aria-label="CodeTyper - Typing Speed Trainer">
+        <!-- Landing Page -->
+        <div id="landing-page" class="page active" role="main">
+            <div class="landing-container">
+                <div class="landing-content">
+                    <h1 class="landing-title">Type Real Code.<br>Get Faster.</h1>
+                    <p class="landing-subtitle">Master programming languages through the ultimate developer typing trainer. Practice with real code snippets and track your progress.</p>
+                    <button class="btn btn-primary btn-large" id="start-btn" aria-label="Start typing challenge">Start Typing</button>
+                </div>
+                <div class="theme-toggle">
+                    <button class="theme-btn" id="theme-toggle" title="Toggle dark/light theme" aria-label="Toggle theme">
+                        <span class="theme-icon" aria-hidden="true">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Setup Screen -->
+        <div id="setup-page" class="page">
+            <div class="setup-container">
+                <button class="back-btn" id="back-from-setup">← Back</button>
+                <h2 class="setup-title">Configure Your Challenge</h2>
+
+                <!-- Language Selection -->
+                <div class="selection-group">
+                    <h3>Programming Language</h3>
+                    <div class="option-grid">
+                        <button class="option-card" data-type="language" data-value="python">
+                            <span class="option-icon">🐍</span>
+                            <span class="option-label">Python</span>
+                        </button>
+                        <button class="option-card" data-type="language" data-value="javascript">
+                            <span class="option-icon">⚡</span>
+                            <span class="option-label">JavaScript</span>
+                        </button>
+                        <button class="option-card" data-type="language" data-value="java">
+                            <span class="option-icon">☕</span>
+                            <span class="option-label">Java</span>
+                        </button>
+                        <button class="option-card" data-type="language" data-value="cpp">
+                            <span class="option-icon">⚙️</span>
+                            <span class="option-label">C++</span>
+                        </button>
+                        <button class="option-card" data-type="language" data-value="c">
+                            <span class="option-icon">🔧</span>
+                            <span class="option-label">C</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Difficulty Selection -->
+                <div class="selection-group">
+                    <h3>Difficulty Level</h3>
+                    <div class="option-grid">
+                        <button class="option-card" data-type="difficulty" data-value="easy">
+                            <span class="option-icon">🟢</span>
+                            <span class="option-label">Easy</span>
+                        </button>
+                        <button class="option-card" data-type="difficulty" data-value="medium">
+                            <span class="option-icon">🟡</span>
+                            <span class="option-label">Medium</span>
+                        </button>
+                        <button class="option-card" data-type="difficulty" data-value="hard">
+                            <span class="option-icon">🔴</span>
+                            <span class="option-label">Hard</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Time Mode Selection -->
+                <div class="selection-group">
+                    <h3>Time Mode</h3>
+                    <div class="option-grid">
+                        <button class="option-card" data-type="timeMode" data-value="30">
+                            <span class="option-icon">⏱️</span>
+                            <span class="option-label">30 seconds</span>
+                        </button>
+                        <button class="option-card" data-type="timeMode" data-value="60">
+                            <span class="option-icon">⏱️</span>
+                            <span class="option-label">60 seconds</span>
+                        </button>
+                        <button class="option-card" data-type="timeMode" data-value="120">
+                            <span class="option-icon">⏱️</span>
+                            <span class="option-label">120 seconds</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-large" id="start-typing-btn" aria-label="Start typing challenge with selected options">Start Challenge</button>
+            </div>
+        </div>
+
+        <!-- Typing Arena -->
+        <div id="typing-page" class="page">
+            <div class="typing-container">
+                <div class="typing-header">
+                    <div class="language-badge" id="language-badge"></div>
+                    <div class="timer-display" id="timer">60s</div>
+                </div>
+
+                <div class="typing-content">
+                    <div class="code-block" role="textbox" aria-label="Code typing area">
+                        <div id="code-display" aria-live="polite" aria-label="Code to type"></div>
+                        <textarea id="code-input" placeholder="Click here to start typing..." spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Type the code here"></textarea>
+                    </div>
+                </div>
+
+                <div class="stats-panel" role="region" aria-label="Live typing statistics">
+                    <div class="stat">
+                        <span class="stat-label">WPM</span>
+                        <span class="stat-value" id="wpm-display" aria-live="polite">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Accuracy</span>
+                        <span class="stat-value" id="accuracy-display" aria-live="polite">100%</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Errors</span>
+                        <span class="stat-value" id="errors-display" aria-live="polite">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Page -->
+        <div id="results-page" class="page">
+            <div class="results-container">
+                <h2 class="results-title">Challenge Complete!</h2>
+
+                <div class="score-display">
+                    <div class="score-item">
+                        <span class="score-label">WPM</span>
+                        <span class="score-value" id="final-wpm">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Accuracy</span>
+                        <span class="score-value" id="final-accuracy">0%</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Errors</span>
+                        <span class="score-value" id="final-errors">0</span>
+                    </div>
+                </div>
+
+                <div class="performance-graph" id="performance-graph">
+                    <canvas id="progress-chart"></canvas>
+                </div>
+
+                <div class="mistakes-summary" id="mistakes-summary"></div>
+
+                <div class="results-actions">
+                    <button class="btn btn-secondary" id="retry-btn" aria-label="Retry the same challenge">Try Again</button>
+                    <button class="btn btn-primary" id="new-challenge-btn" aria-label="Start a new challenge with different settings">New Challenge</button>
+                </div>
+
+                <div class="personal-best" id="personal-best"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

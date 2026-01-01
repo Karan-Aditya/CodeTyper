@@ -1,0 +1,222 @@
+{
+  "python": {
+    "easy": [
+      {
+        "code": "def hello_world():\n    print('Hello, World!')\n    return True",
+        "description": "Simple hello world function"
+      },
+      {
+        "code": "def add(a, b):\n    return a + b\n\nresult = add(5, 3)",
+        "description": "Basic addition function"
+      },
+      {
+        "code": "numbers = [1, 2, 3, 4, 5]\nfor num in numbers:\n    print(num * 2)",
+        "description": "Loop through list and double values"
+      }
+    ],
+    "medium": [
+      {
+        "code": "def fibonacci(n):\n    if n <= 1:\n        return n\n    return fibonacci(n-1) + fibonacci(n-2)",
+        "description": "Recursive fibonacci"
+      },
+      {
+        "code": "class Counter:\n    def __init__(self):\n        self.count = 0\n    \n    def increment(self):\n        self.count += 1",
+        "description": "Simple class with counter"
+      },
+      {
+        "code": "def process_data(items):\n    return [x**2 for x in items if x % 2 == 0]",
+        "description": "List comprehension with filtering"
+      }
+    ],
+    "hard": [
+      {
+        "code": "def merge_sort(arr):\n    if len(arr) <= 1:\n        return arr\n    mid = len(arr) // 2\n    left = merge_sort(arr[:mid])\n    right = merge_sort(arr[mid:])\n    return merge(left, right)",
+        "description": "Merge sort algorithm"
+      },
+      {
+        "code": "def decorator(func):\n    def wrapper(*args, **kwargs):\n        print(f'Calling {func.__name__}')\n        return func(*args, **kwargs)\n    return wrapper",
+        "description": "Python decorator pattern"
+      },
+      {
+        "code": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right",
+        "description": "Binary tree node definition"
+      }
+    ]
+  },
+  "javascript": {
+    "easy": [
+      {
+        "code": "function greet(name) {\n    return `Hello, ${name}!`;\n}\n\ngreet('Developer');",
+        "description": "Simple greeting function"
+      },
+      {
+        "code": "const numbers = [1, 2, 3, 4, 5];\nconst doubled = numbers.map(n => n * 2);",
+        "description": "Map over array"
+      },
+      {
+        "code": "const obj = { name: 'CodeTyper', version: '1.0' };\nconsole.log(obj.name);",
+        "description": "Object creation and access"
+      }
+    ],
+    "medium": [
+      {
+        "code": "class Calculator {\n    constructor() {\n        this.result = 0;\n    }\n    \n    add(a, b) {\n        return a + b;\n    }\n}",
+        "description": "ES6 class definition"
+      },
+      {
+        "code": "async function fetchData(url) {\n    const response = await fetch(url);\n    return await response.json();\n}",
+        "description": "Async/await fetch"
+      },
+      {
+        "code": "const promise = new Promise((resolve, reject) => {\n    if (Math.random() > 0.5) resolve('Success');\n    else reject('Error');\n});",
+        "description": "Promise creation"
+      }
+    ],
+    "hard": [
+      {
+        "code": "function* generator() {\n    yield 1;\n    yield 2;\n    yield 3;\n}\n\nfor (const value of generator()) {\n    console.log(value);\n}",
+        "description": "Generator function"
+      },
+      {
+        "code": "const memoize = (fn) => {\n    const cache = {};\n    return (...args) => {\n        const key = JSON.stringify(args);\n        if (key in cache) return cache[key];\n        return cache[key] = fn(...args);\n    };\n};",
+        "description": "Memoization pattern"
+      },
+      {
+        "code": "class BinarySearchTree {\n    constructor(value) {\n        this.value = value;\n        this.left = null;\n        this.right = null;\n    }\n}",
+        "description": "Binary search tree node"
+      }
+    ]
+  },
+  "java": {
+    "easy": [
+      {
+        "code": "public class HelloWorld {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, World!\");\n    }\n}",
+        "description": "Classic hello world"
+      },
+      {
+        "code": "public int add(int a, int b) {\n    return a + b;\n}\n\npublic void display(int result) {\n    System.out.println(result);\n}",
+        "description": "Simple methods"
+      },
+      {
+        "code": "int[] numbers = {1, 2, 3, 4, 5};\nfor (int num : numbers) {\n    System.out.println(num);\n}",
+        "description": "Array iteration"
+      }
+    ],
+    "medium": [
+      {
+        "code": "class Counter {\n    private int count = 0;\n    \n    public void increment() {\n        count++;\n    }\n    \n    public int getCount() {\n        return count;\n    }\n}",
+        "description": "Simple class with encapsulation"
+      },
+      {
+        "code": "public class Animal {\n    public void speak() {\n        System.out.println(\"Animal sound\");\n    }\n}\n\nclass Dog extends Animal {\n    public void speak() {\n        System.out.println(\"Woof!\");\n    }\n}",
+        "description": "Inheritance example"
+      },
+      {
+        "code": "ArrayList<String> list = new ArrayList<>();\nlist.add(\"Apple\");\nlist.add(\"Banana\");\nfor (String item : list) {\n    System.out.println(item);\n}",
+        "description": "ArrayList usage"
+      }
+    ],
+    "hard": [
+      {
+        "code": "interface Observer {\n    void update(Subject subject);\n}\n\nclass Subject {\n    private List<Observer> observers = new ArrayList<>();\n    \n    public void notifyObservers() {\n        for (Observer observer : observers) {\n            observer.update(this);\n        }\n    }\n}",
+        "description": "Observer pattern"
+      },
+      {
+        "code": "public class BinarySearchTree<T extends Comparable<T>> {\n    private Node<T> root;\n    \n    private static class Node<T> {\n        T value;\n        Node<T> left, right;\n    }\n}",
+        "description": "Generic binary tree"
+      },
+      {
+        "code": "public synchronized void criticalSection() {\n    if (counter > 0) {\n        counter--;\n        System.out.println(\"Decrement: \" + counter);\n    }\n}",
+        "description": "Thread synchronization"
+      }
+    ]
+  },
+  "cpp": {
+    "easy": [
+      {
+        "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Hello, World!\" << endl;\n    return 0;\n}",
+        "description": "Hello world in C++"
+      },
+      {
+        "code": "int add(int a, int b) {\n    return a + b;\n}\n\nint main() {\n    int result = add(5, 3);\n    return 0;\n}",
+        "description": "Simple function"
+      },
+      {
+        "code": "int arr[] = {1, 2, 3, 4, 5};\nfor (int i = 0; i < 5; i++) {\n    cout << arr[i] << \" \";\n}\nreturn 0;",
+        "description": "Array iteration"
+      }
+    ],
+    "medium": [
+      {
+        "code": "class Rectangle {\nprivate:\n    int width, height;\npublic:\n    Rectangle(int w, int h) : width(w), height(h) {}\n    int area() { return width * height; }\n};",
+        "description": "Class with constructor"
+      },
+      {
+        "code": "template<typename T>\nT max(T a, T b) {\n    return (a > b) ? a : b;\n}\n\nint main() {\n    cout << max(10, 20) << endl;\n    return 0;\n}",
+        "description": "Template functions"
+      },
+      {
+        "code": "struct Node {\n    int data;\n    Node* next;\n    Node(int val) : data(val), next(nullptr) {}\n};",
+        "description": "Linked list node"
+      }
+    ],
+    "hard": [
+      {
+        "code": "template<typename T>\nclass SmartPtr {\nprivate:\n    T* ptr;\npublic:\n    SmartPtr(T* p) : ptr(p) {}\n    ~SmartPtr() { delete ptr; }\n    T* operator->() { return ptr; }\n    T& operator*() { return *ptr; }\n};",
+        "description": "Smart pointer implementation"
+      },
+      {
+        "code": "class Observer {\npublic:\n    virtual ~Observer() {}\n    virtual void update() = 0;\n};\n\nclass ConcreteObserver : public Observer {\npublic:\n    void update() override { cout << \"Updated!\" << endl; }\n};",
+        "description": "Observer pattern with virtual"
+      },
+      {
+        "code": "template<typename T>\nclass BSTree {\nprivate:\n    struct Node { T val; Node* left; Node* right; };\n    Node* root;\n    void insert(Node*& node, T val);\npublic:\n    void insert(T val) { insert(root, val); }\n};",
+        "description": "Generic binary search tree"
+      }
+    ]
+  },
+  "c": {
+    "easy": [
+      {
+        "code": "#include <stdio.h>\n\nint main() {\n    printf(\"Hello, World!\\n\");\n    return 0;\n}",
+        "description": "Hello world in C"
+      },
+      {
+        "code": "int add(int a, int b) {\n    return a + b;\n}\n\nint main() {\n    int result = add(10, 20);\n    printf(\"%d\\n\", result);\n    return 0;\n}",
+        "description": "Simple function"
+      },
+      {
+        "code": "int arr[] = {1, 2, 3, 4, 5};\nint size = 5;\nfor (int i = 0; i < size; i++) {\n    printf(\"%d \", arr[i]);\n}\nreturn 0;",
+        "description": "Array iteration"
+      }
+    ],
+    "medium": [
+      {
+        "code": "struct Point {\n    int x, y;\n};\n\nstruct Point createPoint(int x, int y) {\n    struct Point p;\n    p.x = x;\n    p.y = y;\n    return p;\n}",
+        "description": "Struct definition and function"
+      },
+      {
+        "code": "int* createArray(int size) {\n    int* arr = (int*)malloc(size * sizeof(int));\n    return arr;\n}\n\nvoid deleteArray(int* arr) {\n    free(arr);\n}",
+        "description": "Dynamic memory allocation"
+      },
+      {
+        "code": "typedef struct Node {\n    int data;\n    struct Node* next;\n} Node;\n\nNode* createNode(int value) {\n    Node* n = (Node*)malloc(sizeof(Node));\n    n->data = value;\n    n->next = NULL;\n    return n;\n}",
+        "description": "Linked list node definition"
+      }
+    ],
+    "hard": [
+      {
+        "code": "typedef struct BSTNode {\n    int data;\n    struct BSTNode* left;\n    struct BSTNode* right;\n} BSTNode;\n\nBSTNode* insert(BSTNode* root, int value) {\n    if (root == NULL) {\n        BSTNode* node = (BSTNode*)malloc(sizeof(BSTNode));\n        node->data = value;\n        node->left = node->right = NULL;\n        return node;\n    }\n    if (value < root->data) {\n        root->left = insert(root->left, value);\n    } else {\n        root->right = insert(root->right, value);\n    }\n    return root;\n}",
+        "description": "Binary search tree insertion"
+      },
+      {
+        "code": "void* binarySearch(void* arr, int target, int size, int elemSize, int (*compare)(const void*, const void*)) {\n    for (int i = 0; i < size; i++) {\n        void* elem = (char*)arr + (i * elemSize);\n        if (compare(elem, &target) == 0) {\n            return elem;\n        }\n    }\n    return NULL;\n}",
+        "description": "Generic binary search with function pointer"
+      },
+      {
+        "code": "typedef struct {\n    int* data;\n    int size;\n    int capacity;\n} Vector;\n\nvoid vectorPush(Vector* v, int value) {\n    if (v->size >= v->capacity) {\n        v->capacity *= 2;\n        v->data = (int*)realloc(v->data, v->capacity * sizeof(int));\n    }\n    v->data[v->size++] = value;\n}",
+        "description": "Dynamic vector implementation"
+      }
+    ]
+  }
+}
